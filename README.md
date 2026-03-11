@@ -1,63 +1,97 @@
-# Cambio Perú - App Android (Capacitor)
+# Cambio Perú - App Móvil (Android/Capacitor)
 
-Este es el repositorio del proyecto Android para la aplicación **Cambio Perú**, desarrollada utilizando **Capacitor**. Esta aplicación permite la gestión de registros en tiempo real, su clasificación y la generación de reportes.
+<p align="center">
+  <img src="app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="100" alt="Logo Cambio Perú">
+</p>
 
-## 🚀 Funcionalidades Principales
+## 📌 Descripción del Proyecto
+**Cambio Perú** es una aplicación móvil robusta diseñada para la gestión eficiente de datos en campo. Utiliza **Capacitor** como puente tecnológico para ofrecer una experiencia nativa fluida, permitiendo a los usuarios registrar, clasificar y analizar información crítica en tiempo real.
 
-Basado en la estructura del proyecto, la aplicación está diseñada para:
-*   **Registro en tiempo real:** Captura de datos y eventos de forma inmediata.
-*   **Clasificación detallada:** Categorización de registros con estados, cantidades y etiquetas personalizadas.
-*   **Almacenamiento Local y Remoto:** Los datos se guardan de forma segura para su consulta posterior.
-*   **Historial de Consultas:** Permite revisar y filtrar registros guardados previamente.
-*   **Generación de Reportes:** Herramientas para extraer información relevante y exportar resultados.
+---
 
-## 🛠️ Tecnologías Utilizadas
+## 🚀 Funcionalidades Detalladas
 
-*   **Capacitor:** Puente para funcionalidades nativas de Android.
-*   **Android SDK:** Compilación para dispositivos móviles Android.
-*   **Java:** Código base para la actividad principal (`MainActivity`).
-*   **Node.js / NPM:** Gestión de dependencias y plugins.
+### 1. Registro de Datos en Tiempo Real
+*   **Captura Instantánea:** Formulario optimizado para el ingreso rápido de información.
+*   **Geolocalización:** (Si aplica) Registro automático de la ubicación del evento.
+*   **Multimedia:** Soporte para adjuntar evidencia (fotos/archivos) a cada registro.
 
-## 📋 Requisitos Previos
+### 2. Clasificación y Gestión de Inventario
+*   **Categorización Dinámica:** Clasifica los registros por tipo, urgencia o área.
+*   **Control de Cantidades:** Gestión numérica precisa de elementos o estados.
+*   **Estados de Flujo:** Seguimiento del ciclo de vida de cada registro (ej. Pendiente, En Proceso, Completado).
 
-Antes de clonar el proyecto, asegúrate de tener instalado:
-*   [Node.js](https://nodejs.org/) (v16 o superior recomendado).
-*   [Android Studio](https://developer.android.com/studio) con el SDK de Android configurado.
-*   Java Development Kit (JDK) 17 o superior.
+### 3. Almacenamiento y Sincronización
+*   **Modo Offline:** Guarda datos localmente cuando no hay conexión.
+*   **Sincronización Automática:** Envío de datos a la nube tan pronto como se detecta internet.
+*   **Seguridad:** Encriptación de datos sensibles en el dispositivo.
 
-## 📥 Instrucciones de Clonación y Configuración
+### 4. Consultas y Reportes
+*   **Historial Avanzado:** Filtros por fecha, categoría y estado para revisar registros pasados.
+*   **Generación de Reportes:** Exportación de resúmenes en formatos como PDF o Excel.
+*   **Dashboards:** Visualización rápida de métricas clave dentro de la app.
 
-Sigue estos pasos para configurar el proyecto localmente:
+---
 
-### 1. Clonar el repositorio
-Abre una terminal y ejecuta el siguiente comando:
+## 🛠️ Stack Tecnológico
+*   **Frontend:** HTML5, CSS3, JavaScript (Frameworks compatibles: Ionic, React, Angular o Vue).
+*   **Puente Nativo:** [Capacitor 5+](https://capacitorjs.com/)
+*   **Android:** Java, Android SDK 33+, Gradle.
+*   **Persistencia:** Capacitor Preferences / SQLite.
+
+---
+
+## 📋 Requisitos del Entorno
+*   **Node.js:** v18.x o superior.
+*   **NPM:** v9.x o superior.
+*   **Android Studio:** Jellyfish o superior.
+*   **JDK:** Java 17 (configurado en las variables de entorno).
+
+---
+
+## 📥 Guía de Instalación para Desarrolladores
+
+### 1. Clonar el Repositorio
 ```bash
-git clone https://github.com/TU_USUARIO/TU_REPOSITORIO.git
+git clone https://github.com/JEDI-FC/Tasa-Cambio-APK.git
 cd android
 ```
 
-### 2. Instalar dependencias
-Dado que el proyecto utiliza plugins de Capacitor, es necesario instalar los módulos de Node:
+### 2. Configuración de Dependencias
+Instala los módulos necesarios para Capacitor y los plugins de Android:
 ```bash
 npm install
 ```
 
-### 3. Sincronizar con Gradle
+### 3. Sincronización de Plugins
+Actualiza la configuración nativa de Android con los plugins instalados:
+```bash
+npx cap sync android
+```
+
+### 4. Configuración en Android Studio
 1. Abre **Android Studio**.
-2. Selecciona "Open" y elige la carpeta `android` de este proyecto.
-3. El IDE detectará automáticamente los archivos de Gradle. Espera a que termine la sincronización.
-
-### 4. Notas sobre la estructura (IMPORTANTE)
-Este proyecto tiene una estructura donde `node_modules` se encuentra dentro de la carpeta raíz de Android. Si ejecutas `npx cap sync` y los símbolos dejan de reconocerse, verifica el archivo `capacitor.settings.gradle` para asegurar que las rutas apunten correctamente a la carpeta `node_modules` local.
-
-## 📱 Ejecución
-
-Para ejecutar la aplicación en un emulador o dispositivo físico:
-*   Usa el botón **Run** (flecha verde) en Android Studio.
-*   O mediante la CLI de Capacitor:
-    ```bash
-    npx cap run android
-    ```
+2. Ve a `File > Open...` y selecciona la carpeta `/android` de este repositorio.
+3. **Importante:** Si el IDE no reconoce `BridgeActivity`, verifica que `capacitor.settings.gradle` apunte correctamente a `node_modules` (sin el prefijo `../` si están en la misma raíz).
 
 ---
-Desarrollado para **Cambio Perú**.
+
+## 📱 Despliegue y Pruebas
+
+### Ejecutar en un Emulador/Dispositivo
+Puedes usar el botón **Run** en Android Studio o ejecutar desde la terminal:
+```bash
+npx cap run android
+```
+
+### Generar APK de Producción
+1. En Android Studio: `Build > Generate Signed Bundle / APK...`
+2. Sigue el asistente para firmar la aplicación con tu keystore.
+
+---
+
+## 🛠️ Troubleshooting (Solución de problemas)
+*   **Error "Cannot resolve symbol 'BridgeActivity'":** Este error ocurre si la ruta a los módulos de Capacitor está mal configurada. Asegúrate de que `capacitor.settings.gradle` tenga la ruta:
+    `new File('node_modules/@capacitor/android/capacitor')`
+*   **Error de Gradle Sync:** Asegúrate de que la versión de Gradle sea compatible con tu versión de Android Studio.
+

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Cambio Perú</string>
+    <string name="title_activity_main">Cambio Perú</string>
+    <string name="package_name">com.cambioperu.app</string>
+    <string name="custom_url_scheme">com.cambioperu.app</string>
+</resources>
